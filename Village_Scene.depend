@@ -1,0 +1,22 @@
+# depslib dependency file v1.0
+1797146907 source:d:\semester-8(fall 26-27)\com_grphs\project_final_term\village_scene\main.cpp
+	<windows.h>
+	<GL/glut.h>
+	<math.h>
+
+1790837890 c:\program files\codeblocks\mingw\include\gl\glut.h
+	<windows.h>
+	<GL/gl.h>
+	<GL/glu.h>
+
+1512591001 c:\program files\codeblocks\mingw\include\gl\gl.h
+
+1512591001 c:\program files\codeblocks\mingw\include\gl\glu.h
+	<stddef.h>
+	<GL/gl.h>
+
+1797147918 source:d:\semester-8(fall 26-27)\com_grphs\project_final_term\village-scenary-glut\main.cpp
+	<windows.h>
+	<GL/glut.h>
+	<math.h>
+
