@@ -17,6 +17,7 @@ GLfloat cloudSpeed = 0.004f;
 
 GLfloat sunY = 0.72f;
 GLfloat sunSpeed = 0.005f;
+GLfloat moonY = -0.20f;
 GLfloat sunDirection = 0.0f;
 
 GLfloat nightFactor = 0.0f;
@@ -617,7 +618,9 @@ void drawSky()
 
 void drawSun()
 {
-    if (winterMode)
+    if (monsoonMode)
+        glColor3ub(150, 152, 148);
+    else if (winterMode)
         glColor3ub(247, 238, 190);
     else if (springMode)
         glColor3ub(255, 235, 165);
@@ -627,7 +630,9 @@ void drawSun()
         glColor3ub(255, 232, 145);
     drawCircle(0.88f, sunY, 0.19f);
 
-    if (winterMode)
+    if (monsoonMode)
+        glColor3ub(135, 138, 135);
+    else if (winterMode)
         glColor3ub(238, 232, 198);
     else if (springMode)
         glColor3ub(255, 220, 90);
@@ -653,7 +658,9 @@ void drawSun()
 
     glEnd();
 
-    if (winterMode)
+    if (monsoonMode)
+        glColor3ub(165, 165, 150);
+    else if (winterMode)
         glColor3ub(247, 238, 190);
     else if (springMode)
         glColor3ub(255, 195, 65);
@@ -663,7 +670,9 @@ void drawSun()
         glColor3ub(255, 190, 45);
     drawCircle(0.88f, sunY, 0.15f);
 
-    if (winterMode)
+    if (monsoonMode)
+        glColor3ub(185, 185, 172);
+    else if (winterMode)
         glColor3ub(255, 248, 219);
     else if (springMode)
         glColor3ub(255, 230, 135);
@@ -676,49 +685,25 @@ void drawSun()
 
 void drawMoon()
 {
-    float moonVisibility = (nightFactor - 0.20f) / 0.80f;
+    // Moon is the opposite of the sun: sun at top -> moon at bottom,
+    // sun at bottom -> moon at top.
+    moonY = 0.52f - sunY;
 
-    if (moonVisibility < 0.0f)
-        moonVisibility = 0.0f;
+    float x = -0.88f;
 
-    if (moonVisibility > 1.0f)
-        moonVisibility = 1.0f;
+    if (monsoonMode)
+        glColor3ub(165, 172, 172);
+    else
+        glColor3ub(235, 240, 220);
+    drawCircle(x, moonY, 0.09f);
 
-    if (moonVisibility <= 0.0f)
-        return;
-
-    float ratio = (0.62f + 1.0f) / 2.0f;
-
-    float bgR = skyBottom[0] +
-        (skyTop[0] - skyBottom[0]) * ratio;
-
-    float bgG = skyBottom[1] +
-        (skyTop[1] - skyBottom[1]) * ratio;
-
-    float bgB = skyBottom[2] +
-        (skyTop[2] - skyBottom[2]) * ratio;
-
-    float moonR = bgR + (235.0f - bgR) * moonVisibility;
-    float moonG = bgG + (240.0f - bgG) * moonVisibility;
-    float moonB = bgB + (220.0f - bgB) * moonVisibility;
-
-    glColor3f(moonR / 255.0f,
-              moonG / 255.0f,
-              moonB / 255.0f);
-
-    drawCircle(-0.88f, 0.62f, 0.09f);
-
-    float craterR = bgR + (165.0f - bgR) * moonVisibility;
-    float craterG = bgG + (175.0f - bgG) * moonVisibility;
-    float craterB = bgB + (170.0f - bgB) * moonVisibility;
-
-    glColor3f(craterR / 255.0f,
-              craterG / 255.0f,
-              craterB / 255.0f);
-
-    drawCircle(-0.91f, 0.65f, 0.018f);
-    drawCircle(-0.85f, 0.61f, 0.013f);
-    drawCircle(-0.89f, 0.58f, 0.010f);
+    if (monsoonMode)
+        glColor3ub(125, 133, 135);
+    else
+        glColor3ub(165, 175, 170);
+    drawCircle(x - 0.03f, moonY + 0.03f, 0.018f);
+    drawCircle(x + 0.03f, moonY - 0.01f, 0.013f);
+    drawCircle(x - 0.01f, moonY - 0.04f, 0.010f);
 }
 
 void drawCloud(float x, float y, float s)
